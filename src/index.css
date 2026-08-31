@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-graphite-950 text-graphite-100 font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-neon-cyan/30 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-graphite-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-graphite-700 rounded-full border-2 border-graphite-900;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-navy-700;
+  }
+}
+
+@layer components {
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #22e3d4 0%, #3df58a 100%);
+  }
+
+  .text-gradient-navy {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #598bff 0%, #22e3d4 100%);
+  }
+
+  .glass-card {
+    background: linear-gradient(145deg, rgba(38, 44, 56, 0.6), rgba(26, 31, 41, 0.4));
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(107, 117, 133, 0.15);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(34, 227, 212, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 227, 212, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 30px rgba(34, 227, 212, 0.25);
+  }
+}
