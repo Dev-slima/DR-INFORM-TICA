@@ -110,7 +110,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2.5 text-sm text-graphite-400">
                 <Phone className="h-4 w-4 shrink-0 text-neon-cyan" strokeWidth={2} />
-                <span>+55(66) 9811-2730</span>
+                <span>+55(66) 9811-27370</span>
               </li>
               <li className="flex items-center gap-2.5 text-sm text-graphite-400">
                 <Mail className="h-4 w-4 shrink-0 text-neon-cyan" strokeWidth={2} />
