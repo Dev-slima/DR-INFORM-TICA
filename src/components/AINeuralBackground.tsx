@@ -1,9 +1,5 @@
 import { useEffect, useRef } from 'react';
 
-interface AINeuralBackgroundProps {
-  paused: boolean;
-}
-
 interface Node {
   x: number;
   y: number;
@@ -38,7 +34,7 @@ const COLOR_MAP = {
   blue: '89, 139, 255',
 } as const;
 
-export default function AINeuralBackground({ paused }: AINeuralBackgroundProps) {
+export default function AINeuralBackground() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const auraRef = useRef<HTMLDivElement | null>(null);
@@ -134,7 +130,7 @@ export default function AINeuralBackground({ paused }: AINeuralBackgroundProps) 
       }
     };
 
-    const shouldRun = () => !paused && !reducedMotion && !isSkipped && !isTabHidden;
+    const shouldRun = () => !reducedMotion && !isSkipped && !isTabHidden;
 
     const stopLoop = () => {
       if (rafId !== null) {
@@ -414,7 +410,7 @@ export default function AINeuralBackground({ paused }: AINeuralBackgroundProps) 
       motionQuery.removeEventListener('change', onMotionChange);
       io?.disconnect();
     };
-  }, [paused]);
+  }, []);
 
   return (
     <div

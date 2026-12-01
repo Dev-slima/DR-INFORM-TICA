@@ -1,11 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Menu, X, MessageCircle, Pause, Play, Sparkles } from 'lucide-react';
+import { Menu, X, MessageCircle } from 'lucide-react';
 import { buildWhatsAppLink, whatsappMessages } from '@/lib/whatsapp';
-
-interface HeaderProps {
-  aiPaused: boolean;
-  onToggleAi: () => void;
-}
 
 const navLinks = [
   { label: 'Início', href: '#hero' },
@@ -16,7 +11,7 @@ const navLinks = [
   { label: 'Contato', href: '#contato' },
 ];
 
-export default function Header({ aiPaused, onToggleAi }: HeaderProps) {
+export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -68,58 +63,27 @@ export default function Header({ aiPaused, onToggleAi }: HeaderProps) {
             ))}
           </nav>
 
-          {/* Desktop actions */}
-          <div className="hidden md:flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={onToggleAi}
-              title={aiPaused ? 'Ativar animação neural de fundo' : 'Pausar animação neural de fundo'}
-              className="inline-flex items-center gap-1.5 rounded-full border border-graphite-700/80 bg-graphite-900/70 px-3 py-2 text-xs font-medium text-graphite-300 transition-colors hover:border-neon-cyan/40 hover:text-white"
-            >
-              {aiPaused ? (
-                <>
-                  <Play className="h-3.5 w-3.5 text-neon-cyan" />
-                  <span>Ativar IA</span>
-                </>
-              ) : (
-                <>
-                  <Pause className="h-3.5 w-3.5 text-neon-cyan" />
-                  <span>Pausar IA</span>
-                </>
-              )}
-            </button>
-
-            <a
-              href={buildWhatsAppLink(whatsappMessages.general)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-neon-cyan to-neon-green px-5 py-2.5 text-sm font-bold text-graphite-950 shadow-lg shadow-neon-cyan/20 transition-all duration-300 hover:shadow-neon-cyan/40 hover:-translate-y-0.5"
-            >
-              <MessageCircle className="h-4 w-4" strokeWidth={2.5} />
-              WhatsApp
-            </a>
-          </div>
+          {/* Desktop CTA */}
+          <a
+            href={buildWhatsAppLink(whatsappMessages.general)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden md:inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-neon-cyan to-neon-green px-5 py-2.5 text-sm font-bold text-graphite-950 shadow-lg shadow-neon-cyan/20 transition-all duration-300 hover:shadow-neon-cyan/40 hover:-translate-y-0.5"
+          >
+            <MessageCircle className="h-4 w-4" strokeWidth={2.5} />
+            WhatsApp
+          </a>
 
           {/* Mobile toggle */}
-          <div className="flex items-center gap-2 md:hidden">
-            <button
-              type="button"
-              onClick={onToggleAi}
-              aria-label={aiPaused ? 'Ativar animação neural' : 'Pausar animação neural'}
-              className="grid h-10 w-10 place-items-center rounded-lg border border-graphite-800 bg-graphite-900/70 text-neon-cyan hover:bg-graphite-800 transition-colors"
-            >
-              {aiPaused ? <Play className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
-            </button>
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              className="grid h-10 w-10 place-items-center rounded-lg text-graphite-200 hover:bg-graphite-800 transition-colors"
-              aria-label={open ? 'Fechar menu' : 'Abrir menu'}
-              aria-expanded={open}
-            >
-              {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="md:hidden grid h-10 w-10 place-items-center rounded-lg text-graphite-200 hover:bg-graphite-800 transition-colors"
+            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={open}
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
         </div>
       </div>
 
