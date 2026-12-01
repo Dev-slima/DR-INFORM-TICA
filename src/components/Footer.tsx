@@ -1,18 +1,27 @@
-import { Cpu, MessageCircle, Clock, MapPin, Phone, Mail } from 'lucide-react';
-import { buildWhatsAppLink, whatsappMessages } from '@/lib/whatsapp';
+import { MessageCircle, Clock, MapPin, Phone, Mail } from 'lucide-react';
+import {
+  buildWhatsAppLink,
+  whatsappMessages,
+  WHATSAPP_INTL_DISPLAY,
+  WHATSAPP_RAW,
+  CONTACT_EMAIL,
+} from '@/lib/whatsapp';
 
 const quickLinks = [
   { label: 'Início', href: '#hero' },
   { label: 'Serviços', href: '#servicos' },
+  { label: 'Valores de referência', href: '#valores' },
   { label: 'Diferenciais', href: '#diferenciais' },
   { label: 'Depoimentos', href: '#depoimentos' },
 ];
 
 const serviceLinks = [
-  { label: 'Formatação de Sistemas', href: '#servicos' },
-  { label: 'Manutenção Preventiva', href: '#servicos' },
-  { label: 'Upgrade de Peças', href: '#servicos' },
-  { label: 'Otimização de Software', href: '#servicos' },
+  { label: 'Formatação e otimização', href: '#servicos' },
+  { label: 'Instalação de programas / SO / Office', href: '#servicos' },
+  { label: 'Manutenção de PC e notebook', href: '#servicos' },
+  { label: 'Configuração de redes', href: '#servicos' },
+  { label: 'Criação de sites / Landing Pages', href: '#servicos' },
+  { label: 'Desenvolvimento de sistemas', href: '#servicos' },
 ];
 
 const hours = [
@@ -23,15 +32,22 @@ const hours = [
 
 export default function Footer() {
   return (
-    <footer id="contato" className="relative border-t border-graphite-800 bg-graphite-950">
+    <footer id="contato" className="relative border-t border-graphite-800 bg-graphite-950/90 backdrop-blur-md">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-neon-cyan/40 to-transparent" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Brand */}
           <div className="lg:col-span-4">
             <a href="#hero" className="flex items-center gap-2.5">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-navy-600 to-navy-800 ring-1 ring-neon-cyan/30">
-                <Cpu className="h-5 w-5 text-neon-cyan" strokeWidth={2.5} />
+              <span className="h-10 w-10 overflow-hidden rounded-full ring-2 ring-neon-cyan/40">
+                <img
+                  src="/image01.jpg"
+                  alt="Logo D&R Informática"
+                  width={40}
+                  height={40}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
               </span>
               <span className="font-display text-lg font-extrabold text-white">
                 D<span className="text-neon-cyan">&amp;</span>R{' '}
@@ -39,8 +55,9 @@ export default function Footer() {
               </span>
             </a>
             <p className="mt-4 text-sm leading-relaxed text-graphite-400 max-w-xs">
-              Assistência técnica especializada em computadores e notebooks. Diagnóstico
-              transparente, agilidade e garantia em todos os serviços.
+              D&amp;R Informática — Soluções completas em tecnologia, suporte técnico e
+              desenvolvimento digital. Fale conosco no WhatsApp para avaliar seu caso e passar o
+              orçamento exato.
             </p>
             <a
               href={buildWhatsAppLink(whatsappMessages.general)}
@@ -108,13 +125,23 @@ export default function Footer() {
                 <MapPin className="h-4 w-4 shrink-0 text-neon-cyan" strokeWidth={2} />
                 <span>Sinop/MT</span>
               </li>
-              <li className="flex items-center gap-2.5 text-sm text-graphite-400">
-                <Phone className="h-4 w-4 shrink-0 text-neon-cyan" strokeWidth={2} />
-                <span>+55(66) 9811-27370</span>
+              <li>
+                <a
+                  href={`tel:+${WHATSAPP_RAW}`}
+                  className="flex items-center gap-2.5 text-sm text-graphite-400 transition-colors hover:text-neon-cyan"
+                >
+                  <Phone className="h-4 w-4 shrink-0 text-neon-cyan" strokeWidth={2} />
+                  <span>{WHATSAPP_INTL_DISPLAY}</span>
+                </a>
               </li>
-              <li className="flex items-center gap-2.5 text-sm text-graphite-400">
-                <Mail className="h-4 w-4 shrink-0 text-neon-cyan" strokeWidth={2} />
-                <span>dr.tecinformatica@gmail.com</span>
+              <li>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="flex items-center gap-2.5 text-sm text-graphite-400 transition-colors hover:text-neon-cyan break-all"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-neon-cyan" strokeWidth={2} />
+                  <span>{CONTACT_EMAIL}</span>
+                </a>
               </li>
             </ul>
           </div>
@@ -122,10 +149,10 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-graphite-800 pt-6">
           <p className="text-xs text-graphite-500">
-            © {new Date().getFullYear()} D&R INFORMÁTICA. Todos os direitos reservados.
+            © {new Date().getFullYear()} D&amp;R Informática. Todos os direitos reservados.
           </p>
           <p className="text-xs text-graphite-500">
-            Feito com dedicação para resolver o seu problema técnico.
+            Soluções completas em tecnologia, suporte técnico e desenvolvimento digital.
           </p>
         </div>
       </div>

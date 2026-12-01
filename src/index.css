@@ -6,7 +6,13 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -32,14 +38,23 @@
 }
 
 @layer components {
+  /* Default to visible static state; opt in to reveal motion under no-preference */
   .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-  }
-  .reveal.is-visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .text-gradient {
@@ -53,9 +68,9 @@
   }
 
   .glass-card {
-    background: linear-gradient(145deg, rgba(38, 44, 56, 0.6), rgba(26, 31, 41, 0.4));
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(107, 117, 133, 0.15);
+    background: linear-gradient(145deg, rgba(32, 38, 50, 0.72), rgba(18, 22, 30, 0.58));
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(107, 117, 133, 0.18);
   }
 
   .grid-bg {
@@ -67,5 +82,101 @@
 
   .glow-cyan {
     box-shadow: 0 0 30px rgba(34, 227, 212, 0.25);
+  }
+
+  /* Efficient background canvas rendering */
+  .ai-canvas-layer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 100vw auto 100vh;
+  }
+
+  .ai-cursor-aura {
+    background: radial-gradient(
+      circle,
+      rgba(34, 227, 212, 0.14) 0%,
+      rgba(53, 99, 255, 0.09) 35%,
+      rgba(61, 245, 138, 0.03) 55%,
+      transparent 72%
+    );
+    filter: blur(16px);
+  }
+
+  /* Interactive pointer-tracking AI card */
+  .ai-interactive-card {
+    --mx: 50%;
+    --my: 50%;
+    --rx: 0deg;
+    --ry: 0deg;
+    --ai-active: 0;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s ease,
+      border-color 0.35s ease;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ai-interactive-card {
+      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+      will-change: transform;
+    }
+  }
+
+  .ai-card-spotlight {
+    opacity: var(--ai-active);
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+      340px circle at var(--mx) var(--my),
+      rgba(34, 227, 212, 0.16),
+      rgba(61, 245, 138, 0.06) 40%,
+      transparent 72%
+    );
+  }
+
+  .ai-card-border {
+    opacity: var(--ai-active);
+    transition: opacity 0.35s ease;
+    padding: 1px;
+    background: radial-gradient(
+      260px circle at var(--mx) var(--my),
+      rgba(34, 227, 212, 0.65),
+      rgba(61, 245, 138, 0.35) 38%,
+      transparent 72%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+
+  /* Subtle AI neural scanline on terminal card */
+  .ai-scanline {
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ai-scanline::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 120px;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(34, 227, 212, 0.08) 50%,
+        transparent 100%
+      );
+      animation: aiScan 6s linear infinite;
+    }
+  }
+}
+
+@keyframes aiScan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(420%);
   }
 }
